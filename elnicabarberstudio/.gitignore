@@ -1,0 +1,32 @@
+# Ignore Maven build files
+target/
+build/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Ignore IDE files
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+*.swp
+*.swo
+*.tmp
+*.gz
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore log files
+*.log
+logs/
+
+# Ignore sensitive configuration files
+application-local.properties
+
+# Ignore JavaFX build files
+.javafx/
