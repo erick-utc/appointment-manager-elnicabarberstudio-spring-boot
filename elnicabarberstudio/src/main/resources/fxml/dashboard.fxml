@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.elnicabarberstudio.ui.controller.DashboardController"
+            stylesheets="@../css/dashboard.css">
+    
+    <!-- Top Menu Bar -->
+    <top>
+        <VBox styleClass="header">
+            <!-- Logo Section -->
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10 20;">
+                <ImageView fitHeight="50" fitWidth="50" preserveRatio="true">
+                    <Image url="@../logo.png"/>
+                </ImageView>
+                <Label text="El Nica Barber Studio" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            </HBox>
+            
+            <MenuBar>
+                <Menu text="Archivo">
+                    <MenuItem text="Cerrar Sesión" onAction="#handleLogout"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Salir" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Citas">
+                    <MenuItem text="Nueva Cita" onAction="#handleNewCita"/>
+                    <MenuItem text="Ver Todas" onAction="#handleViewCitas"/>
+                    <MenuItem text="Calendario" onAction="#handleCalendar"/>
+                </Menu>
+                <Menu text="Gestión">
+                    <MenuItem text="Paquetes" onAction="#handlePaquetes"/>
+                    <MenuItem text="Horarios" onAction="#handleHorarios"/>
+                    <MenuItem text="Descansos" onAction="#handleDescansos"/>
+                    <MenuItem text="Clientes" onAction="#handleUsuarios"/>
+                </Menu>
+                <Menu text="Administración" fx:id="adminMenu">
+                    <MenuItem text="Roles" onAction="#handleRoles"/>
+                    <MenuItem text="Permisos" onAction="#handlePermisos"/>
+                    <MenuItem text="Bitácora" onAction="#handleBitacora"/>
+                </Menu>
+                <Menu text="Herramientas">
+                    <MenuItem text="⚙️ Configuración" onAction="#handleSettings"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="🌐 Sitio Web" onAction="#handleOpenWebsite"/>
+                </Menu>
+                <Menu text="Ayuda">
+                    <MenuItem text="Acerca de" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+            
+            <!-- User Info Bar -->
+            <HBox styleClass="user-info-bar" spacing="15" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="10" right="20" bottom="10" left="20"/>
+                </padding>
+                <Label text="👤" style="-fx-font-size: 20px;"/>
+                <Label fx:id="userNameLabel" text="Usuario" styleClass="user-name"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="roleLabel" text="Rol" styleClass="role-label"/>
+                <Separator orientation="VERTICAL"/>
+                <Label fx:id="dateTimeLabel" text="Fecha y Hora" styleClass="datetime-label"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Left Sidebar Navigation -->
+    <left>
+        <VBox styleClass="sidebar" spacing="5" prefWidth="200">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <Label text="MENÚ PRINCIPAL" styleClass="sidebar-title">
+                <font>
+                    <Font name="System Bold" size="12"/>
+                </font>
+            </Label>
+            
+            <Button text="📅 Dashboard" onAction="#handleDashboard" styleClass="sidebar-button"/>
+            <Button text="✂️ Citas" onAction="#handleViewCitas" styleClass="sidebar-button"/>
+            <Button text="🎁 Paquetes" onAction="#handlePaquetes" styleClass="sidebar-button"/>
+            <Button text="🕐 Horarios" onAction="#handleHorarios" styleClass="sidebar-button"/>
+            <Button text="☕ Descansos" onAction="#handleDescansos" styleClass="sidebar-button"/>
+            <Button text="👨 Clientes" onAction="#handleUsuarios" styleClass="sidebar-button"/>
+        </VBox>
+    </left>
+    
+    <!-- Center Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <!-- Welcome Screen -->
+            <VBox alignment="CENTER" spacing="20">
+                <Label text="💈" style="-fx-font-size: 80px;"/>
+                <Label text="El Nica Barber Studio" styleClass="welcome-title">
+                    <font>
+                        <Font name="System Bold" size="32"/>
+                    </font>
+                </Label>
+                <Label text="Sistema de Gestión de Citas" styleClass="welcome-subtitle">
+                    <font>
+                        <Font size="18"/>
+                    </font>
+                </Label>
+                
+                <!-- Quick Stats -->
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="10" styleClass="stat-card">
+                        <padding>
+                            <Insets top="20" right="30" bottom="20" left="30"/>
+                        </padding>
+                        <Label text="📅" style="-fx-font-size: 40px;"/>
+                        <Label fx:id="todayAppointmentsLabel" text="0" styleClass="stat-number">
+                            <font>
+                                <Font name="System Bold" size="28"/>
+                            </font>
+                        </Label>
+                        <Label text="Citas Hoy" styleClass="stat-label"/>
+                    </VBox>
+                    
+                    <VBox alignment="CENTER" spacing="10" styleClass="stat-card">
+                        <padding>
+                            <Insets top="20" right="30" bottom="20" left="30"/>
+                        </padding>
+                        <Label text="👤" style="-fx-font-size: 40px;"/>
+                        <Label fx:id="totalClientsLabel" text="0" styleClass="stat-number">
+                            <font>
+                                <Font name="System Bold" size="28"/>
+                            </font>
+                        </Label>
+                        <Label text="Clientes Totales" styleClass="stat-label"/>
+                    </VBox>
+                    
+                    <VBox alignment="CENTER" spacing="10" styleClass="stat-card">
+                        <padding>
+                            <Insets top="20" right="30" bottom="20" left="30"/>
+                        </padding>
+                        <Label text="💈" style="-fx-font-size: 40px;"/>
+                        <Label fx:id="totalBarbersLabel" text="0" styleClass="stat-number">
+                            <font>
+                                <Font name="System Bold" size="28"/>
+                            </font>
+                        </Label>
+                        <Label text="Barberos Activos" styleClass="stat-label"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Appointments Calendar Widget -->
+                <Separator/>
+                <Label text="📅 Próximas Citas" styleClass="welcome-subtitle">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+                <ScrollPane fitToWidth="true" prefHeight="250" styleClass="appointments-scroll">
+                    <TableView fx:id="dashboardAppointmentsTable" styleClass="appointments-table">
+                        <columns>
+                            <TableColumn text="Fecha" prefWidth="80" fx:id="citaFechaColumn"/>
+                            <TableColumn text="Hora" prefWidth="60" fx:id="citaHoraColumn"/>
+                            <TableColumn text="Cliente" prefWidth="120" fx:id="citaClienteColumn"/>
+                            <TableColumn text="Barbero" prefWidth="120" fx:id="citaBarberoColumn"/>
+                            <TableColumn text="Servicio" prefWidth="100" fx:id="citaServicioColumn"/>
+                        </columns>
+                    </TableView>
+                </ScrollPane>
+            </VBox>
+        </StackPane>
+    </center>
+    
+    <!-- Bottom Status Bar -->
+    <bottom>
+        <HBox styleClass="status-bar" spacing="15" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="5" right="15" bottom="5" left="15"/>
+            </padding>
+            <Label text="🟢 Conectado" styleClass="status-label"/>
+            <Separator orientation="VERTICAL"/>
+            <Label fx:id="statusLabel" text="Listo" styleClass="status-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>

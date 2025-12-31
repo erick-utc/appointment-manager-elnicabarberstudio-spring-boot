@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.elnicabarberstudio.ui.controller.CitasCalendarController">
+    <top>
+        <VBox spacing="10" style="-fx-padding: 12; -fx-background-color: #f5f5f5;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Calendario de Citas" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="weekLabel" text="Week of..." style="-fx-font-size: 12; -fx-text-fill: #666;"/>
+                <Button fx:id="prevWeekButton" text="← Semana Anterior" onAction="#handlePrevWeek" style="-fx-padding: 8 16;"/>
+                <Button fx:id="nextWeekButton" text="Próxima Semana →" onAction="#handleNextWeek" style="-fx-padding: 8 16;"/>
+                <Button fx:id="backButton" text="← Regresar a Citas" onAction="#handleBack" style="-fx-padding: 8 16;"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Filtrar por Barbero:" style="-fx-font-size: 11;"/>
+                <ComboBox fx:id="barberoCombo" prefWidth="200" onAction="#handleBarberoFilter"/>
+                <Label fx:id="statusLabel" text="" style="-fx-font-size: 11; -fx-text-fill: #666;" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox fx:id="calendarContainer" spacing="0" style="-fx-padding: 10;">
+                <!-- Calendar grid will be populated dynamically -->
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

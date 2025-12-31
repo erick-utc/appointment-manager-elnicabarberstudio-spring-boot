@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.elnicabarberstudio.ui.controller.LoginController"
+           stylesheets="@../css/login.css">
+    
+    <VBox alignment="CENTER" spacing="20" maxWidth="400">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+        
+        <!-- Header -->
+        <VBox alignment="CENTER" spacing="10">
+            <HBox alignment="CENTER" spacing="10">
+                <ImageView fitHeight="60" fitWidth="60" preserveRatio="true">
+                    <Image url="@../logo.png"/>
+                </ImageView>
+                <Text text="💈" style="-fx-font-size: 60px;"/>
+            </HBox>
+            <Text text="El Nica Barber Studio" styleClass="title">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Text>
+            <Text text="Sistema de Gestión de Citas" styleClass="subtitle">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </Text>
+        </VBox>
+        
+        <!-- Login Form -->
+        <VBox spacing="15" styleClass="login-form">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+            
+            <Label text="Correo Electrónico" styleClass="field-label"/>
+            <TextField fx:id="emailField" 
+                       promptText="usuario@example.com"
+                       styleClass="text-field">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </TextField>
+            
+            <Label text="Contraseña" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" 
+                           promptText="••••••••"
+                           styleClass="password-field">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </PasswordField>
+            
+            <!-- Error Message -->
+            <Label fx:id="errorLabel" 
+                   text="" 
+                   styleClass="error-label"
+                   wrapText="true"
+                   visible="false"
+                   managed="false"/>
+            
+            <!-- Remember Me -->
+            <CheckBox fx:id="rememberMeCheckBox" 
+                      text="Recordar mi sesión"
+                      styleClass="checkbox"/>
+            
+            <!-- Login Button -->
+            <Button fx:id="loginButton"
+                    text="Iniciar Sesión"
+                    onAction="#handleLogin"
+                    defaultButton="true"
+                    styleClass="login-button"
+                    maxWidth="Infinity">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Button>
+            
+            <!-- Forgot Password Link -->
+            <HBox alignment="CENTER">
+                <Hyperlink text="¿Olvidaste tu contraseña?"
+                          onAction="#handleForgotPassword"
+                          styleClass="hyperlink"/>
+            </HBox>
+        </VBox>
+        
+        <!-- Footer -->
+        <VBox alignment="CENTER" spacing="5">
+            <Text text="Versión 1.0.0" styleClass="footer-text">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Text>
+            <Text text="© 2024 El Nica Barber Studio" styleClass="footer-text">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Text>
+        </VBox>
+    </VBox>
+</StackPane>
