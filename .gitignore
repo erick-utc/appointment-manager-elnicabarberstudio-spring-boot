@@ -1,0 +1,23 @@
+# Properties files (contain sensitive configuration)
+*.properties
+
+# Maven
+target/
+build/
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
